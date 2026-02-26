@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>FEARLESS APOLLO SYSTEM</title>
+
+<style>
+body{
+  background:#0d1117;
+  color:#e6edf3;
+  font-family:'Consolas', monospace;
+  margin:0;
+  padding:40px;
+  text-align:center;
+}
+
+/* ===== 공통 박스 ===== */
+.box{
+  background:#161b22;
+  border:1px solid #30363d;
+  padding:30px;
+  width:420px;
+  border-radius:12px;
+  box-shadow:0 0 25px rgba(0,255,170,0.08);
+  margin:auto;
+  display:none;
+}
+
+#firstBox{display:block}
+
+input{
+  padding:10px;
+  width:80%;
+  background:#0d1117;
+  border:1px solid #30363d;
+  color:#e6edf3;
+}
+
+button{
+  margin-top:15px;
+  padding:8px 14px;
+  background:#238636;
+  border:none;
+  color:white;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+button:hover{background:#2ea043}
+
+#flash{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:black;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.1s;
+}
+
+/* ===== HQ ===== */
+
+.wrapper{
+  display:none;
+  gap:40px;
+  justify-content:center;
+  align-items:flex-start;
+  margin-top:60px;
+}
+
+.profile-box{
+  background:#161b22;
+  border:1px solid #30363d;
+  padding:30px;
+  width:420px;
+  border-radius:12px;
+  box-shadow:0 0 25px rgba(88,166,255,0.08);
+  text-align:left;
+}
+
+.lock-title{
+  color:#58a6ff;
+  font-size:18px;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.class-label{
+  font-size:12px;
+  color:#8b949e;
+  margin-bottom:10px;
+}
+
+.inner-record{
+  margin-top:20px;
+  padding:20px;
+  background:#0b1116;
+  border:1px solid #30363d;
+  border-radius:8px;
+  line-height:1.7;
+  white-space:pre-line;
+  font-size:14px;
+}
+
+/* ===== PROJECT APOLLO ===== */
+
+.project-box{
+  display:none;
+  margin:60px auto 0;
+  width:900px;
+  background:#11161c;
+  border:1px solid #30363d;
+  border-radius:12px;
+  padding:30px;
+  text-align:left;
+  box-shadow:0 0 30px rgba(88,166,255,0.08);
+}
+
+.project-title{
+  font-size:20px;
+  color:#58a6ff;
+  letter-spacing:3px;
+  margin-bottom:20px;
+}
+
+.toggle-btn{
+  cursor:pointer;
+  margin-right:30px;
+  color:#58a6ff;
+  display:inline-block;
+}
+
+.toggle-content{
+  display:none;
+  margin-top:25px;
+}
+
+/* ===== TIMELINE ===== */
+
+.timeline{
+  position:relative;
+  margin-left:30px;
+  padding-left:40px;
+  border-left:2px solid #58a6ff;
+}
+
+.timeline-item{
+  margin-bottom:35px;
+  position:relative;
+}
+
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-51px;
+  top:4px;
+  width:12px;
+  height:12px;
+  background:#58a6ff;
+  border-radius:50%;
+  box-shadow:0 0 10px #58a6ff;
+}
+
+.timeline-date{
+  color:#c9d1d9;
+  font-weight:bold;
+}
+
+.timeline-quote{
+  font-size:13px;
+  opacity:0.8;
+  margin-top:6px;
+  font-style:italic;
+}
+
+.red{
+  color:#ff4d4d;
+}
+
+.blue-final{
+  margin-top:40px;
+  color:#3aa0ff;
+  font-weight:bold;
+}
+
+/* ===== PLAYLIST ===== */
+
+.playlist-item{
+  background:#0b1116;
+  border:1px solid #30363d;
+  padding:15px;
+  border-radius:8px;
+  margin-bottom:15px;
+}
+
+.neon-title{
+  margin-top:80px;
+  font-size:42px;
+  letter-spacing:8px;
+  color:#58a6ff;
+  font-weight:bold;
+  text-shadow:
+    0 0 5px #58a6ff,
+    0 0 15px #1f6feb,
+    0 0 30px #1f6feb;
+  animation: neonFlicker 2.5s infinite alternate;
+}
+
+@keyframes neonFlicker{
+  0%{opacity:1}
+  50%{opacity:0.85}
+  100%{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOCK 01 -->
+<div id="firstBox" class="box">
+  🔐 LOCK 01<br><br>
+  <input id="pw1" placeholder="OWL (0723)">
+  <br>
+  <button onclick="check1()">확인</button>
+</div>
+
+<!-- 🔐 LOCK 02 -->
+<div id="secondBox" class="box">
+  🔐 LOCK 02<br><br>
+  <input id="pw2" placeholder="POLARIS (0127)">
+  <br>
+  <button onclick="check2()">확인</button>
+</div>
+
+<!-- 🔐 FINAL LOCK -->
+<div id="thirdBox" class="box">
+  <div style="font-size:22px;">🔐 FINAL LOCK : APOLLO</div>
+  <div style="font-size:12px;opacity:0.7;margin:10px;">
+    힌트: 당신은 나의
+  </div>
+
+  <input id="pw3">
+  <br><br>
+  <button onclick="autoFill()">비밀번호 자동입력</button>
+
+  <div id="result"
+       style="display:none;margin-top:20px;cursor:pointer;text-decoration:underline;"
+       onclick="unlockHQ()">
+    ACCESS GRANTED — ENTER HQ
+  </div>
+</div>
+
+<div id="flash"></div>
+
+<!-- ================= HQ ================= -->
+<div class="wrapper" id="hq" style="display:none;">
+
+  <!-- Sentinel -->
+  <div class="profile-box">
+    <div class="lock-title">🔐 Sentinel Profile</div>
+    <div class="class-label">S-class Sentinel</div>
+
+    코드네임: 아울 (Owl)<br>
+    본명: 주현호<br>
+    기록 일시: 07월 23일<br>
+    상태: 열람 허가
+
+    <div class="inner-record">
+      내게는 길이 보이지 않았다.<br>
+      하지만 길 따위는 필요 없었다.<br>
+      내 세상의 북극성은,<br>
+      처음부터 당신이었으니까.
+    </div>
+  </div>
+
+  <!-- Guide -->
+  <div class="profile-box">
+    <div class="lock-title">🔐 Guide Profile</div>
+    <div class="class-label">A-class Guide</div>
+
+    코드네임: 폴라리스 (Polaris)<br>
+    본명: 은도하<br>
+    기록 일시: 01월 27일<br>
+    상태: 열람 허가
+
+    <div class="inner-record">
+      당신이라는 밤에 뜬 별은 오로지 하나.<br>
+      나라는 북극성 뿐.<br>
+      나는 항상 같은 자리에서<br>
+      당신을 그릴 것이다.
+    </div>
+  </div>
+
+</div>
+<!-- ================= HQ END ================= -->
+
+
+<!-- ================= PROJECT APOLLO ================= -->
+<div class="project-box" id="projectBox" style="display:none;">
+
+  <div class="project-title">PROJECT: APOLLO</div>
+
+  <div>
+    <span class="toggle-btn" onclick="toggle('timeline')">▶ TIMELINE</span>
+    <span class="toggle-btn" onclick="toggle('playlist')">▶ PLAYLIST</span>
+  </div>
+
+  <!-- TIMELINE -->
+  <div id="timeline" class="toggle-content" style="display:none;">
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">01.27 - 첫 만남.</div>
+        <div class="timeline-quote">
+          "표정이 왜 그래요? 저, 생각보다 괜찮은 파트너일걸요?"
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">+1 months - 예외, 자각.</div>
+        <div class="timeline-quote">
+          "이제 도망갈 길은 없어. 내가 만든 이 좌표 안에, 우리 둘만 있는 거야. 평생."
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">+3 weeks - 진심이라 한다면.</div>
+        <div class="timeline-quote">
+          "당신은 그냥, 은도하라서 특별한 거예요. 나한테는. ...알아들었어요?"
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">+? months - 선언</div>
+        <div class="timeline-quote">
+          "그래, 내 세상의 북극성은, 처음부터 너였는데."
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">+ ... - 떠나야 했던 겨울.</div>
+        <div class="timeline-quote">
+          "겨울은 끝났어요. 따스한 여름이 찾아오기를, 사랑해요."
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">+ ... - 찾아야 했던 여름.</div>
+        <div class="timeline-quote">
+          "제 북극성이 궤도를 이탈한 거 같아서요."
+        </div>
+      </div>
+
+    </div>
+
+    <div class="blue-final">
+      겨울은 끝나지 않을 것이다. 적어도, 그는 끝낼 생각이 없었다.
+    </div>
+  </div>
+  <!-- TIMELINE END -->
+
+  <!-- PLAYLIST -->
+  <div id="playlist" class="toggle-content" style="display:none;">
+
+  <!-- OWL -->
+  <div class="playlist-item">
+    <strong>Owl</strong><br>
+    DAY6 - 녹아내려요
+  </div>
+
+  <!-- POLARIS -->
+  <div class="playlist-item">
+    <strong>Polaris</strong><br>
+    SEVENTEEN - 겨우
+  </div>
+
+  <!-- APOLLO -->
+  <div class="playlist-item">
+    <strong>APOLLO</strong><br>
+    Xdinary Heroes - Walking to the Moon
+  </div>
+
+  <div class="playlist-item">
+    <strong>APOLLO</strong><br>
+    Xdinary Heroes - until the end of time
+  </div>
+
+  <div class="playlist-item">
+    <strong>APOLLO</strong><br>
+    DAY6 - 누군가 필요해
+  </div>
+
+</div>
+
+</div>
+<!-- ================= PROJECT END ================= -->
+
+
+<!-- FEARLESS HQ (항상 박스 밖) -->
+<div class="neon-title">FEARLESS HQ</div>
+
+
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === "none") ? "block" : "none";
+}
+
+function check1() {
+  if (document.getElementById("pw1").value === "0723") {
+    document.getElementById("secondBox").style.display = "block";
+  }
+}
+
+function check2() {
+  if (document.getElementById("pw2").value === "0127") {
+    document.getElementById("thirdBox").style.display = "block";
+  }
+}
+
+function autoFill() {
+  document.getElementById("pw3").value = "북극성";
+}
+
+function unlockHQ() {
+  document.getElementById("hq").style.display = "flex";
+  document.getElementById("projectBox").style.display = "block";
+}
+
+</script>
+
+</body>
+
+<script>
+function check1(){
+  if(pw1.value==="0723"){
+    firstBox.style.display="none";
+    secondBox.style.display="block";
+  } else alert("ACCESS DENIED");
+}
+
+function check2(){
+  if(pw2.value==="0127"){
+    secondBox.style.display="none";
+    thirdBox.style.display="block";
+  } else alert("ACCESS DENIED");
+}
+
+function flash(){
+  const f=document.getElementById("flash");
+  f.style.opacity=1;
+  setTimeout(()=>{f.style.opacity=0;},80);
+}
+
+function autoFill(){
+  const input=document.getElementById("pw3");
+  const steps=["ㅍ","포","폭","폭ㅅ","폭서","폭설"];
+  let i=0;
+  const typing=setInterval(()=>{
+    flash();
+    input.value=steps[i];
+    i++;
+    if(i>=steps.length){
+      clearInterval(typing);
+      document.getElementById("result").style.display="block";
+    }
+  },350);
+}
+
+function unlockHQ(){
+  thirdBox.style.display="none";
+  document.getElementById("hq").style.display="flex";
+  document.getElementById("projectBox").style.display="block";
+}
+
+function toggle(id){
+  const el=document.getElementById(id);
+  el.style.display = el.style.display==="block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
